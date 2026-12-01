@@ -1,24 +1,10 @@
 use iced::{image::Handle, Image};
 
-#[cfg(unix)]
+// Forward slashes resolve on Windows too, so one path serves every platform.
 pub const TRAY_ICON: &[u8] = include_bytes!("../../img/launcher.png");
-#[cfg(windows)]
-pub const TRAY_ICON: &[u8] = include_bytes!("..\\..\\img\\launcher.png");
-
-#[cfg(unix)]
 pub const LAUNCHER_IMG_LIGHT: &[u8] = include_bytes!("../../img/logo.png");
-#[cfg(windows)]
-pub const LAUNCHER_IMG_LIGHT: &[u8] = include_bytes!("..\\..\\img\\logo.png");
-
-#[cfg(unix)]
 pub const LAUNCHER_IMG_DARK: &[u8] = include_bytes!("../../img/logo_dark.png");
-#[cfg(windows)]
-pub const LAUNCHER_IMG_DARK: &[u8] = include_bytes!("..\\..\\img\\logo_dark.png");
-
-#[cfg(unix)]
 pub const TRAY_ICON_DARK: &[u8] = include_bytes!("../../img/launcher_dark.png");
-#[cfg(windows)]
-pub const TRAY_ICON_DARK: &[u8] = include_bytes!("..\\..\\img\\launcher_dark.png");
 
 pub fn get_launcher_image() -> iced::Image {
     match super::get_theme() {

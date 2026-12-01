@@ -1,0 +1,49 @@
+# Run from a WSL shell in this directory. Create the output directory once:
+#   mkdir -p build/docker
+#   docker compose run --rm --build app-linux
+#   docker compose run --rm --build app-windows-i686
+# Artifacts land in build/docker/<rust-target>/. Nothing is installed or run on hardware.
+services:
+  app-linux:
+    build:
+      context: .
+      dockerfile: docker/linux.Dockerfile
+    platform: linux/amd64
+    init: true
+    entrypoint: ["bash", "tools/docker/build-app.sh", "x86_64-unknown-linux-gnu"]
+    command: []
+    environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    volumes:
+      - type: bind
+        source: ./build/docker
+        target: /output
+        bind:
+          create_host_path: false
+      - openvehiclediag-target-linux:/project/target
+
+  app-windows-i686:
+    build:
+      context: .
+      dockerfile: docker/windows-i686.Dockerfile
+    platform: linux/amd64
+    init: true
+    entrypoint: ["bash", "tools/docker/build-app.sh", "i686-pc-windows-gnu"]
+    command: []
+    environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    volumes:
+      - type: bind
+        source: ./build/docker
+        target: /output
+        bind:
+          create_host_path: false
+      - openvehiclediag-target-windows-i686:/project/target
+
+volumes:
+  openvehiclediag-target-linux:
+  openvehiclediag-target-windows-i686:
